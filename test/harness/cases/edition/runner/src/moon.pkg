@@ -8,7 +8,7 @@ import {
   "username/harness_edition/harness/inherited/file" @file_inherited,
   "username/harness_edition/harness/open_enum",
   "moonbitlang/protobuf",
-  "moonbitlang/async",
+  "moonbitlang/core/async",
   "moonbitlang/core/buffer",
   "moonbitlang/core/debug",
   "moonbitlang/core/json",

@@ -4,7 +4,6 @@ version = "0.3.0"
 
 import {
   "moonbitlang/protobuf@0.2.0",
-  "moonbitlang/async@0.22.4",
 }
 
 readme = "README.md"

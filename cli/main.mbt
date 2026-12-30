@@ -18,7 +18,12 @@ impl @lib.AsyncReader for Stdin with fn read(
   offset~ : Int32,
   max_length~ : Int32,
 ) -> Int32? raise {
-  let len = self.0.read(bytes, offset~, max_len=max_length)
+  if max_length <= 0 {
+    return Some(0)
+  }
+  let len = self.0.read_into(
+    bytes.mut_view(start=offset, end=offset + max_length),
+  )
   if len == 0 {
     return None
   } else {
