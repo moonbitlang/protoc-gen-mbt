@@ -3,8 +3,8 @@ import {
   "moonbitlang/protobuf/google/protobuf",
   "moonbitlang/protoc-gen-mbt/model",
   "moonbitlang/protobuf" @lib,
-  "moonbitlang/async",
-  "moonbitlang/async/stdio",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/stdio",
 }
 
 pkgtype(kind: "executable")

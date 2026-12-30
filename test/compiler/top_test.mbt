@@ -4,13 +4,21 @@ using @compiler {type CodeGeneratorRequest, type Version}
 ///|
 async fn run_protoscope_test(input : Bytes) -> String {
   let (stdin, writer) = @process.write_to_process()
-  writer.write(input)
-  writer.close()
-  let (status, stdout) = @process.collect_stdout("protoscope", [], stdin~)
-  if status != 0 {
-    fail("protoscope exited with status \{status}")
+  defer stdin.close()
+  {
+    defer writer.close()
+    writer.write(input)
   }
-  stdout.text()
+  let result = @process.run(
+    "protoscope",
+    [],
+    stdin=Shared(stdin),
+    stdout=Collect,
+  )
+  if result.exit_code != 0 {
+    fail("protoscope exited with status \{result.exit_code}")
+  }
+  result.stdout_text()
 }
 
 ///|

@@ -2,8 +2,8 @@ import {
   "moonbitlang/protobuf" @lib,
   "moonbitlang/protobuf/google/protobuf",
   "moonbitlang/protobuf/google/protobuf/compiler",
-  "moonbitlang/async",
-  "moonbitlang/async/process",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/process",
 } for "test"
 
 options(
